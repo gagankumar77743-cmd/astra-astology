@@ -446,7 +446,54 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+// ASTRA Gmail Contact Form
+const contactForm = document.getElementById("contactForm");
 
+if (contactForm) {
+    contactForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const submitButton = document.getElementById("contactSubmit");
+        const status = document.getElementById("contactStatus");
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+        status.textContent = "";
+
+        try {
+            const formData = new FormData(contactForm);
+
+            const response = await fetch(
+                "https://formsubmit.co/ajax/rameshvastu77@gmail.com",
+                {
+                    method: "POST",
+                    headers: {
+                        "Accept": "application/json"
+                    },
+                    body: formData
+                }
+            );
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                status.textContent = "Your enquiry has been sent successfully!";
+                contactForm.reset();
+            } else {
+                status.textContent =
+                    result.message || "Unable to send. Please try again.";
+            }
+
+        } catch (error) {
+            status.textContent =
+                "Something went wrong. Please check your internet connection.";
+            console.error(error);
+        }
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Send Enquiry";
+    });
+}
 // ------------------------------------------------------
 // 10. AUTOMATIC COPYRIGHT YEAR
 // ------------------------------------------------------
