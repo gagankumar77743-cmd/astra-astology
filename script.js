@@ -81,16 +81,38 @@ document.getElementById('forgotLink').addEventListener('click', e => {
   document.getElementById('authMessage').textContent = 'Password reset needs a real authentication service. Please contact the site owner.';
 });
 
-document.getElementById('contactForm').addEventListener('submit', e => {
+document.getElementById('contactForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const data = new FormData(e.currentTarget);
-  const ownerEmail = 'YOUR_EMAIL@example.com'; // Replace with the business email address
-  const subject = encodeURIComponent(`ASTRA enquiry — ${data.get('interest')}`);
-  const body = encodeURIComponent(`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nInterest: ${data.get('interest')}\n\nMessage:\n${data.get('message')}`);
-  if (ownerEmail === 'YOUR_EMAIL@example.com') {
-    document.getElementById('contactMessage').textContent = 'Demo ready: replace YOUR_EMAIL@example.com in script.js to receive enquiries.';
-    return;
+  const form = e.currentTarget;
+  const data = new FormData(form);
+  const status = document.getElementById('contactMessage');
+  const submitButton = form.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.textContent = 'Sending…';
+  status.textContent = 'Sending your enquiry securely…';
+  try {
+    const response = await fetch('https://formsubmit.co/ajax/rameshvastu77@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: data.get('name'),
+        email: data.get('email'),
+        interest: data.get('interest'),
+        message: data.get('message'),
+        _subject: 'New ASTRA website enquiry',
+        _template: 'table',
+        _captcha: 'true'
+      })
+    });
+    const result = await response.json();
+    if (!response.ok || result.success !== 'true') throw new Error(result.message || 'Could not send enquiry');
+    status.textContent = 'Thank you! Your enquiry has been submitted. We will get back to you soon.';
+    form.reset();
+  } catch (error) {
+    status.textContent = 'Sorry, your enquiry could not be sent right now. Please try again or contact us by email.';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.innerHTML = 'Send enquiry <span>↗</span>';
   }
-  window.location.href = `mailto:${ownerEmail}?subject=${subject}&body=${body}`;
 });
 document.getElementById('year').textContent = new Date().getFullYear();

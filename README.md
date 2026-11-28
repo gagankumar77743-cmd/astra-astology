@@ -20,7 +20,7 @@ Open `index.html` in a browser. Internet is needed for Google Fonts and the remo
 6. Wait for GitHub Pages to publish the website.
 
 ## Before launch
-- Replace `YOUR_EMAIL@example.com` in `script.js` with the business email address.
+- Enquiry form is configured to send submissions to `rameshvastu77@gmail.com` using FormSubmit. On the first test submission, FormSubmit may send an activation email to that inbox; open it and approve the form before live enquiries can arrive. Check spam if it is not in the inbox.
 - Add your real astrologer photos and replace the Unsplash image URLs in `index.html` and `style.css`.
 - Update service descriptions, contact details, privacy policy and terms to match the real business.
 - Add a WhatsApp booking link once the business WhatsApp number is known.
