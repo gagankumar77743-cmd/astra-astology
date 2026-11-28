@@ -56,7 +56,6 @@
 
   </header>
 
-
   <!-- MAIN CONTENT -->
   <main>
 
@@ -111,7 +110,6 @@
 
       </div>
 
-
       <div class="hero-art">
 
         <div class="orbit orbit-a"></div>
@@ -156,7 +154,6 @@
 
     </section>
 
-
     <!-- ABOUT SECTION -->
     <section class="intro section-wrap" id="about">
 
@@ -192,7 +189,6 @@
 
     </section>
 
-
     <!-- SERVICES SECTION -->
     <section class="services-section" id="services">
 
@@ -211,7 +207,6 @@
           </p>
 
         </div>
-
 
         <div class="service-grid">
 
@@ -233,7 +228,6 @@
 
           </article>
 
-
           <article class="service-card featured">
 
             <div class="service-icon">☾</div>
@@ -251,7 +245,6 @@
             </a>
 
           </article>
-
 
           <article class="service-card">
 
@@ -277,7 +270,6 @@
 
     </section>
 
-
     <!-- ZODIAC SECTION -->
     <section class="cosmos-section section-wrap" id="zodiac">
 
@@ -294,7 +286,6 @@
 
       </div>
 
-
       <div class="cosmos-copy">
 
         <div class="section-kicker">THE CELESTIAL CIRCLE</div>
@@ -308,7 +299,6 @@
           Explore the twelve zodiac signs and begin discovering the
           symbolism behind your sun sign.
         </p>
-
 
         <div class="zodiac-grid">
 
@@ -337,7 +327,6 @@
 
     </section>
 
-
     <!-- QUOTE SECTION -->
     <section class="quote-band">
 
@@ -351,7 +340,6 @@
       <small>THE ASTRA PHILOSOPHY</small>
 
     </section>
-
 
     <!-- CONTACT SECTION -->
     <section class="contact-section section-wrap" id="contact">
@@ -372,14 +360,15 @@
 
       </div>
 
-
       <form class="contact-form" id="contactForm">
 
         <label>
           Your name
           <input
             required
+            type="text"
             name="name"
+            autocomplete="name"
             placeholder="How should we call you?"
           >
         </label>
@@ -390,6 +379,7 @@
             required
             type="email"
             name="email"
+            autocomplete="email"
             placeholder="you@example.com"
           >
         </label>
@@ -397,13 +387,14 @@
         <label>
           What would you like to explore?
 
-          <select name="interest">
+          <select name="interest" required>
+            <option value="">Choose a service</option>
             <option>Birth chart reading</option>
             <option>Kundli matching</option>
             <option>Yearly guidance</option>
+            <option>Vastu consultation</option>
             <option>General enquiry</option>
           </select>
-
         </label>
 
         <label>
@@ -411,16 +402,17 @@
           <textarea
             name="message"
             rows="3"
+            required
             placeholder="Tell us a little about what you're looking for..."
           ></textarea>
         </label>
 
-        <button class="button button-gold" type="submit">
+        <button class="button button-gold" id="contactSubmit" type="submit">
           Send enquiry <span>↗</span>
         </button>
 
-        <p class="form-note" id="contactMessage">
-          This demo form opens your email app when configured.
+        <p class="form-note" id="contactStatus" role="status" aria-live="polite">
+          Your enquiry will be sent to the ASTRA team.
         </p>
 
       </form>
@@ -428,7 +420,6 @@
     </section>
 
   </main>
-
 
   <!-- FOOTER -->
   <footer class="site-footer">
@@ -452,7 +443,6 @@
 
   </footer>
 
-
   <!-- LOGIN / SIGNUP MODAL -->
   <div class="modal-backdrop" id="authModal" aria-hidden="true">
 
@@ -470,7 +460,6 @@
       >
         ×
       </button>
-
 
       <div class="auth-visual">
 
@@ -493,7 +482,6 @@
 
       </div>
 
-
       <div class="auth-panel">
 
         <div class="section-kicker">WELCOME TO ASTRA</div>
@@ -503,7 +491,6 @@
         <p class="auth-subtitle" id="authSubtitle">
           Start your journey with us.
         </p>
-
 
         <div class="auth-tabs">
 
@@ -517,7 +504,6 @@
 
         </div>
 
-
         <form id="authForm">
 
           <label id="nameField">
@@ -529,7 +515,6 @@
             >
           </label>
 
-
           <label>
             Email address
             <input
@@ -540,7 +525,6 @@
               placeholder="you@example.com"
             >
           </label>
-
 
           <label>
             Password
@@ -568,7 +552,6 @@
 
           </label>
 
-
           <label id="confirmField">
             Confirm password
 
@@ -580,7 +563,6 @@
             >
 
           </label>
-
 
           <div class="auth-extra">
 
@@ -600,7 +582,6 @@
 
           </div>
 
-
           <button
             class="button button-gold auth-submit"
             type="submit"
@@ -609,11 +590,9 @@
             Create account <span>↗</span>
           </button>
 
-
           <p class="auth-message" id="authMessage" role="status"></p>
 
         </form>
-
 
         <p class="auth-legal">
           By continuing, you acknowledge that this is an informational
@@ -625,7 +604,6 @@
     </section>
 
   </div>
-
 
   <!-- JAVASCRIPT -->
   <script src="script.js"></script>
