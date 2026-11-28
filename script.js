@@ -1,118 +1,467 @@
-// ASTRA front-end interactions
-const modal = document.getElementById('authModal');
-const authForm = document.getElementById('authForm');
-let authMode = 'signup';
+
+// ======================================================
+//                  ASTRA ASTROLOGY WEBSITE
+//                       script.js
+// ======================================================
+
+
+// ------------------------------------------------------
+// 1. AUTHENTICATION MODE
+// ------------------------------------------------------
 
 function setAuthMode(mode) {
-  authMode = mode;
-  const signup = mode === 'signup';
-  document.getElementById('authTitle').textContent = signup ? 'Create your account' : 'Welcome back';
-  document.getElementById('authSubtitle').textContent = signup ? 'Start your journey with us.' : 'Log in to continue your journey.';
-  document.getElementById('nameField').hidden = !signup;
-  document.getElementById('confirmField').hidden = !signup;
-  document.getElementById('termsCheck').parentElement.hidden = !signup;
-  document.getElementById('forgotLink').hidden = signup;
-  document.getElementById('authSubmit').innerHTML = signup ? 'Create account <span>↗</span>' : 'Log in <span>↗</span>';
-  document.querySelectorAll('[data-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === mode));
-  document.getElementById('authMessage').textContent = '';
-  authForm.reset();
-}
-function openAuth(mode='signup') {
-  setAuthMode(mode);
-  modal.classList.add('open');
-  modal.setAttribute('aria-hidden','false');
-  document.body.style.overflow = 'hidden';
-}
-function closeAuth() {
-  modal.classList.remove('open');
-  modal.setAttribute('aria-hidden','true');
-  document.body.style.overflow = '';
-}
-document.querySelectorAll('[data-open-auth]').forEach(btn => btn.addEventListener('click', () => openAuth(btn.dataset.openAuth)));
-document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => setAuthMode(btn.dataset.tab)));
-document.getElementById('closeModal').addEventListener('click', closeAuth);
-modal.addEventListener('click', e => { if (e.target === modal) closeAuth(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAuth(); });
-document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('mainNav').classList.toggle('open'));
-document.querySelectorAll('#mainNav a').forEach(a => a.addEventListener('click', () => document.getElementById('mainNav').classList.remove('open')));
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
 
-document.querySelector('.show-password').addEventListener('click', e => {
-  const input = e.currentTarget.previousElementSibling;
-  const visible = input.type === 'text';
-  input.type = visible ? 'password' : 'text';
-  e.currentTarget.textContent = visible ? 'Show' : 'Hide';
-});
+    const authTitle = document.getElementById("authTitle");
+    const authSubtitle = document.getElementById("authSubtitle");
 
-// Demo-only authentication: accounts are kept in this browser's localStorage.
-// Do not use this for real customers or sensitive information. Connect a backend/auth provider for production.
-authForm.addEventListener('submit', e => {
-  e.preventDefault();
-  const data = new FormData(authForm);
-  const email = String(data.get('email')).trim().toLowerCase();
-  const password = String(data.get('password'));
-  const message = document.getElementById('authMessage');
-  const users = JSON.parse(localStorage.getItem('astraUsers') || '{}');
+    if (mode === "signup") {
+        if (loginForm) loginForm.style.display = "none";
+        if (signupForm) signupForm.style.display = "block";
 
-  if (authMode === 'signup') {
-    const name = String(data.get('name')).trim();
-    const confirm = String(data.get('confirm'));
-    if (!name) { message.textContent = 'Please enter your name.'; return; }
-    if (password.length < 8) { message.textContent = 'Use a password with at least 8 characters.'; return; }
-    if (password !== confirm) { message.textContent = 'Your passwords do not match.'; return; }
-    if (!document.getElementById('termsCheck').checked) { message.textContent = 'Please accept the terms to continue.'; return; }
-    if (users[email]) { message.textContent = 'An account with this email already exists in this browser.'; return; }
-    users[email] = { name, password }; // demo only; never store real passwords this way
-    localStorage.setItem('astraDemoUsers', JSON.stringify(users));
-    localStorage.setItem('astraDemoSession', JSON.stringify({ name, email }));
-    message.textContent = `Welcome to ASTRA, ${name}!  account created.`;
-    setTimeout(closeAuth, 1600);
-  } else {
-    if (!users[email] || users[email].password !== password) {
-      message.textContent = ' login not found. Create an account in this browser first.'; return;
+        if (authTitle) authTitle.textContent = "Create Your ASTRA Account";
+        if (authSubtitle) {
+            authSubtitle.textContent = "Begin your journey with the stars.";
+        }
+    } else {
+        if (loginForm) loginForm.style.display = "block";
+        if (signupForm) signupForm.style.display = "none";
+
+        if (authTitle) authTitle.textContent = "Welcome Back";
+        if (authSubtitle) {
+            authSubtitle.textContent = "Sign in to continue your journey.";
+        }
     }
-    localStorage.setItem('astraDemoSession', JSON.stringify({ name: users[email].name, email }));
-    message.textContent = `Welcome back, ${users[email].name}!`;
-    setTimeout(closeAuth, 1300);
-  }
+}
+
+
+// ------------------------------------------------------
+// 2. OPEN AND CLOSE AUTHENTICATION MODAL
+// ------------------------------------------------------
+
+function openAuth(mode = "login") {
+    const modal = document.getElementById("authModal");
+
+    if (modal) {
+        modal.style.display = "flex";
+        setAuthMode(mode);
+    }
+}
+
+function closeAuth() {
+    const modal = document.getElementById("authModal");
+
+    if (modal) {
+        modal.style.display = "none";
+    }
+}
+
+
+// ------------------------------------------------------
+// 3. AUTHENTICATION BUTTONS
+// ------------------------------------------------------
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const loginButton = document.getElementById("loginBtn");
+    const signupButton = document.getElementById("signupBtn");
+    const closeButton = document.getElementById("closeAuth");
+
+    if (loginButton) {
+        loginButton.addEventListener("click", function () {
+            openAuth("login");
+        });
+    }
+
+    if (signupButton) {
+        signupButton.addEventListener("click", function () {
+            openAuth("signup");
+        });
+    }
+
+    if (closeButton) {
+        closeButton.addEventListener("click", closeAuth);
+    }
+
+    // Close modal when clicking outside it
+    const modal = document.getElementById("authModal");
+
+    if (modal) {
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) {
+                closeAuth();
+            }
+        });
+    }
+
+    // Switch between login and signup
+    const switchToSignup = document.getElementById("switchToSignup");
+    const switchToLogin = document.getElementById("switchToLogin");
+
+    if (switchToSignup) {
+        switchToSignup.addEventListener("click", function (event) {
+            event.preventDefault();
+            setAuthMode("signup");
+        });
+    }
+
+    if (switchToLogin) {
+        switchToLogin.addEventListener("click", function (event) {
+            event.preventDefault();
+            setAuthMode("login");
+        });
+    }
+
 });
 
-document.getElementById('forgotLink').addEventListener('click', e => {
-  e.preventDefault();
-  document.getElementById('authMessage').textContent = 'Password reset needs a real authentication service. Please contact the site owner.';
-});
 
-document.getElementById('contactForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const form = e.currentTarget;
-  const data = new FormData(form);
-  const status = document.getElementById('contactMessage');
-  const submitButton = form.querySelector('button[type="submit"]');
-  submitButton.disabled = true;
-  submitButton.textContent = 'Sending…';
-  status.textContent = 'Sending your enquiry securely…';
-  try {
-    const response = await fetch('https://formsubmit.co/ajax/rameshvastu77@gmail.com', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        name: data.get('name'),
-        email: data.get('email'),
-        interest: data.get('interest'),
-        message: data.get('message'),
-        _subject: 'New ASTRA website enquiry',
-        _template: 'table',
-        _captcha: 'true'
-      })
+// ------------------------------------------------------
+// 4. SHOW / HIDE PASSWORD
+// ------------------------------------------------------
+
+function togglePasswordVisibility(inputId, buttonId) {
+    const passwordInput = document.getElementById(inputId);
+    const toggleButton = document.getElementById(buttonId);
+
+    if (!passwordInput || !toggleButton) return;
+
+    toggleButton.addEventListener("click", function () {
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            toggleButton.textContent = "Hide";
+        } else {
+            passwordInput.type = "password";
+            toggleButton.textContent = "Show";
+        }
+
     });
-    const result = await response.json();
-    if (!response.ok || result.success !== 'true') throw new Error(result.message || 'Could not send enquiry');
-    status.textContent = 'Thank you! Your enquiry has been submitted. We will get back to you soon.';
-    form.reset();
-  } catch (error) {
-    status.textContent = 'Sorry, your enquiry could not be sent right now. Please try again or contact us by email.';
-  } finally {
-    submitButton.disabled = false;
-    submitButton.innerHTML = 'Send enquiry <span>↗</span>';
-  }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    togglePasswordVisibility("loginPassword", "toggleLoginPassword");
+    togglePasswordVisibility("signupPassword", "toggleSignupPassword");
+    togglePasswordVisibility("confirmPassword", "toggleConfirmPassword");
+
 });
-document.getElementById('year').textContent = new Date().getFullYear();
+
+
+// ------------------------------------------------------
+// 5. DEMO SIGNUP SYSTEM
+// ------------------------------------------------------
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const signupForm = document.getElementById("signupForm");
+
+    if (!signupForm) return;
+
+    signupForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("signupName")?.value.trim();
+        const email = document.getElementById("signupEmail")?.value.trim().toLowerCase();
+        const password = document.getElementById("signupPassword")?.value;
+        const confirmPassword = document.getElementById("confirmPassword")?.value;
+
+        if (!name || !email || !password || !confirmPassword) {
+            alert("Please fill in all the required fields.");
+            return;
+        }
+
+        if (password.length < 6) {
+            alert("Password must contain at least 6 characters.");
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            alert("Passwords do not match!");
+            return;
+        }
+
+        // Use the SAME storage key for signup and login.
+        const users = JSON.parse(
+            localStorage.getItem("astraDemoUsers") || "{}"
+        );
+
+        if (users[email]) {
+            alert("An account with this email already exists.");
+            return;
+        }
+
+        // DEMO ONLY: This stores passwords in plain text.
+        // Do not use this system for real customer accounts.
+        users[email] = {
+            name: name,
+            email: email,
+            password: password
+        };
+
+        localStorage.setItem("astraDemoUsers", JSON.stringify(users));
+
+        alert("Welcome to ASTRA, " + name + "! Your demo account has been created.");
+
+        signupForm.reset();
+        setAuthMode("login");
+
+    });
+
+});
+
+
+// ------------------------------------------------------
+// 6. DEMO LOGIN SYSTEM
+// ------------------------------------------------------
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const loginForm = document.getElementById("loginForm");
+
+    if (!loginForm) return;
+
+    loginForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const email = document.getElementById("loginEmail")?.value.trim().toLowerCase();
+        const password = document.getElementById("loginPassword")?.value;
+
+        if (!email || !password) {
+            alert("Please enter your email and password.");
+            return;
+        }
+
+        // IMPORTANT: This is the same key used by signup.
+        const users = JSON.parse(
+            localStorage.getItem("astraDemoUsers") || "{}"
+        );
+
+        const user = users[email];
+
+        if (!user || user.password !== password) {
+            alert("Incorrect email or password. Please try again.");
+            return;
+        }
+
+        alert("Welcome back, " + user.name + "!");
+
+        closeAuth();
+        loginForm.reset();
+
+        // Update login button if available
+        const loginButton = document.getElementById("loginBtn");
+
+        if (loginButton) {
+            loginButton.textContent = user.name;
+        }
+
+        // Save current demo login
+        sessionStorage.setItem("astraCurrentUser", JSON.stringify({
+            name: user.name,
+            email: user.email
+        }));
+
+    });
+
+});
+
+
+// ------------------------------------------------------
+// 7. FORGOT PASSWORD
+// ------------------------------------------------------
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const forgotPassword = document.getElementById("forgotPassword");
+
+    if (!forgotPassword) return;
+
+    forgotPassword.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        const email = document.getElementById("loginEmail")?.value.trim();
+
+        if (!email) {
+            alert("Please enter your email address first.");
+            return;
+        }
+
+        alert(
+            "This demo login does not support password recovery.\n\n" +
+            "For a real account system, password recovery must be configured."
+        );
+
+    });
+
+});
+
+
+// ------------------------------------------------------
+// 8. MOBILE NAVIGATION
+// ------------------------------------------------------
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuButton = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    if (!menuButton || !navLinks) return;
+
+    menuButton.addEventListener("click", function () {
+        navLinks.classList.toggle("active");
+    });
+
+    // Close menu after clicking a navigation link
+    navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            navLinks.classList.remove("active");
+        });
+    });
+
+});
+
+
+// ------------------------------------------------------
+// 9. ASTRA CONTACT FORM - EMAIL SUBMISSION
+// ------------------------------------------------------
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const contactForm = document.getElementById("contactForm");
+
+    if (!contactForm) return;
+
+    contactForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const submitButton = contactForm.querySelector(
+            'button[type="submit"], input[type="submit"]'
+        );
+
+        const originalButtonText = submitButton
+            ? (submitButton.textContent || submitButton.value)
+            : "";
+
+        const formData = new FormData(contactForm);
+
+        const name = formData.get("name")?.toString().trim();
+        const email = formData.get("email")?.toString().trim();
+        const interest = formData.get("interest")?.toString().trim();
+        const message = formData.get("message")?.toString().trim();
+
+        if (!name || !email || !message) {
+            alert("Please fill in your name, email and message.");
+            return;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+            alert("Please enter a valid email address.");
+            return;
+        }
+
+        if (submitButton) {
+            submitButton.disabled = true;
+
+            if (submitButton.tagName === "INPUT") {
+                submitButton.value = "Sending...";
+            } else {
+                submitButton.textContent = "Sending...";
+            }
+        }
+
+        try {
+
+            const response = await fetch(
+                "https://formsubmit.co/ajax/rameshvastu77@gmail.com",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        name: name,
+                        email: email,
+                        interest: interest || "Not specified",
+                        message: message,
+
+                        _subject: "New ASTRA Website Enquiry",
+                        _template: "table",
+                        _captcha: "true"
+
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || result.success !== true && result.success !== "true") {
+                throw new Error(
+                    result.message || "The email service could not accept the enquiry."
+                );
+            }
+
+            alert(
+                "Thank you, " + name + "!\n\n" +
+                "Your enquiry has been submitted successfully. ASTRA will get back to you."
+            );
+
+            contactForm.reset();
+
+        } catch (error) {
+
+            console.error("ASTRA contact form error:", error);
+
+            alert(
+                "Sorry, your enquiry could not be sent right now.\n\n" +
+                "Please try again or email us directly at:\n" +
+                "rameshvastu77@gmail.com"
+            );
+
+        } finally {
+
+            if (submitButton) {
+                submitButton.disabled = false;
+
+                if (submitButton.tagName === "INPUT") {
+                    submitButton.value = originalButtonText;
+                } else {
+                    submitButton.textContent = originalButtonText;
+                }
+            }
+
+        }
+
+    });
+
+});
+
+
+// ------------------------------------------------------
+// 10. AUTOMATIC COPYRIGHT YEAR
+// ------------------------------------------------------
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const yearElement = document.getElementById("year");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+
+});
+
+
+// ======================================================
+//                  END OF ASTRA SCRIPT
+// ======================================================
