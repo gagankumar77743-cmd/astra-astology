@@ -51,7 +51,7 @@ authForm.addEventListener('submit', e => {
   const email = String(data.get('email')).trim().toLowerCase();
   const password = String(data.get('password'));
   const message = document.getElementById('authMessage');
-  const users = JSON.parse(localStorage.getItem('astraDemoUsers') || '{}');
+  const users = JSON.parse(localStorage.getItem('astraUsers') || '{}');
 
   if (authMode === 'signup') {
     const name = String(data.get('name')).trim();
@@ -64,11 +64,11 @@ authForm.addEventListener('submit', e => {
     users[email] = { name, password }; // demo only; never store real passwords this way
     localStorage.setItem('astraDemoUsers', JSON.stringify(users));
     localStorage.setItem('astraDemoSession', JSON.stringify({ name, email }));
-    message.textContent = `Welcome to ASTRA, ${name}! Demo account created.`;
+    message.textContent = `Welcome to ASTRA, ${name}!  account created.`;
     setTimeout(closeAuth, 1600);
   } else {
     if (!users[email] || users[email].password !== password) {
-      message.textContent = 'Demo login not found. Create an account in this browser first.'; return;
+      message.textContent = ' login not found. Create an account in this browser first.'; return;
     }
     localStorage.setItem('astraDemoSession', JSON.stringify({ name: users[email].name, email }));
     message.textContent = `Welcome back, ${users[email].name}!`;
